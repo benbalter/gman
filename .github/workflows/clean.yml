@@ -13,11 +13,11 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: 3.4
+          ruby-version: 4.1
           bundler-cache: true # runs 'bundle install' and caches installed gems automatically
 
       - name: Alphabetize
@@ -27,7 +27,7 @@ jobs:
         run: bundle exec script/dedupe
 
       - name: Create Pull Request
-        uses: peter-evans/create-pull-request@v7
+        uses: peter-evans/create-pull-request@v8
         with:
             commit-message: Clean domain list
             title: Clean domain list
